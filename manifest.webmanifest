@@ -1,0 +1,16 @@
+{
+  "name": "Cálculo de Pagamento",
+  "short_name": "Pagamento",
+  "description": "Calcula pagamento por day rate com travel days, faturamento por mês e conversão para R$.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f2a3d",
+  "theme_color": "#0f2a3d",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a3d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pagamento">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>Cálculo de Pagamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #eef2f5;
+    --panel: #ffffff;
+    --panel-2: #f6f9fb;
+    --ink: #10222e;
+    --ink-soft: #4a6273;
+    --line: #d7e1e8;
+    --line-strong: #b9c9d4;
+    --accent: #0a94b8;
+    --accent-ink: #06617a;
+    --navy: #0f2a3d;
+    --money: #0f7a4f;
+    --travel: #c76a17;
+    --field: #ffffff;
+    --shadow: 0 1px 2px rgba(15,42,61,.06), 0 8px 24px rgba(15,42,61,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a171f;
+      --panel: #10222e;
+      --panel-2: #142c3a;
+      --ink: #e8f0f5;
+      --ink-soft: #93aab8;
+      --line: #244050;
+      --line-strong: #315163;
+      --accent: #24b4d6;
+      --accent-ink: #7fd8ec;
+      --navy: #cfe0ea;
+      --money: #46c88a;
+      --travel: #e59a4f;
+      --field: #0c1e29;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a171f;
+    --panel: #10222e;
+    --panel-2: #142c3a;
+    --ink: #e8f0f5;
+    --ink-soft: #93aab8;
+    --line: #244050;
+    --line-strong: #315163;
+    --accent: #24b4d6;
+    --accent-ink: #7fd8ec;
+    --navy: #cfe0ea;
+    --money: #46c88a;
+    --travel: #e59a4f;
+    --field: #0c1e29;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    margin: 0;
+    padding-block: 20px 48px;
+    padding-inline: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 4px; }
+  .brand { display: flex; flex-direction: column; gap: 2px; }
+  .brand h1 {
+    font-family: "Archivo", sans-serif; font-weight: 800; font-size: 22px;
+    letter-spacing: -.01em; margin: 0; color: var(--ink); text-wrap: balance;
+  }
+  .brand .sub { font-size: 12px; color: var(--ink-soft); letter-spacing: .08em; text-transform: uppercase; }
+  .themebtn {
+    border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink-soft);
+    border-radius: 999px; width: 38px; height: 38px; font-size: 16px; cursor: pointer; flex: none;
+  }
+  .themebtn:active { transform: scale(.94); }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: var(--shadow); padding: 16px;
+  }
+  .panel > .phead {
+    font-family: "Archivo", sans-serif; font-weight: 700; font-size: 12px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--accent-ink); margin: 0 0 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .phead .num {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--panel);
+    background: var(--accent); border-radius: 6px; padding: 2px 6px; font-weight: 600;
+  }
+
+  label.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  label.field:last-child { margin-bottom: 0; }
+  .lbl { font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: .02em; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  input[type="date"], input[type="number"], select {
+    font-family: "IBM Plex Sans", sans-serif; font-size: 16px; color: var(--ink);
+    background: var(--field); border: 1px solid var(--line-strong); border-radius: 10px;
+    padding: 11px 12px; width: 100%; -webkit-appearance: none; appearance: none;
+  }
+  input:focus, select:focus, button:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
+  }
+  .rate-wrap { position: relative; }
+  .rate-wrap .cur {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    font-family: "IBM Plex Mono", monospace; color: var(--ink-soft); font-size: 15px; pointer-events: none;
+  }
+  .rate-wrap input { padding-left: 30px; font-family: "IBM Plex Mono", monospace; }
+  select.cur-sel { width: auto; padding: 6px 8px; font-size: 14px; }
+
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .switch .txt .t { font-weight: 600; font-size: 15px; }
+  .switch .txt .d { font-size: 12px; color: var(--ink-soft); }
+  .toggle { position: relative; width: 52px; height: 30px; flex: none; }
+  .toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .track { position: absolute; inset: 0; background: var(--line-strong); border-radius: 999px; transition: background .18s; }
+  .track::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px;
+    background: #fff; border-radius: 50%; transition: transform .18s; box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  .toggle input:checked + .track { background: var(--travel); }
+  .toggle input:checked + .track::after { transform: translateX(22px); }
+  .toggle input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .seg button {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--ink-soft);
+    border-radius: 10px; padding: 12px 0; cursor: pointer; transition: all .12s;
+  }
+  .seg button[aria-pressed="true"] { background: var(--travel); border-color: var(--travel); color: #fff; }
+  .pct-disabled { opacity: .4; pointer-events: none; }
+
+  .dayhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .bulk { display: flex; gap: 8px; }
+  .bulk button {
+    font-size: 12px; font-weight: 600; border: 1px solid var(--line-strong); background: var(--panel-2);
+    color: var(--ink-soft); border-radius: 8px; padding: 7px 10px; cursor: pointer;
+  }
+  .bulk button:active { transform: scale(.96); }
+
+  .days { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+  .day {
+    display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+  }
+  .day .dnum { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .day .ddate { font-size: 14px; font-weight: 500; }
+  .day .ddate .wd { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+  .day.weekend .ddate .wd { color: var(--travel); }
+  .day .dpay { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); }
+  .segday { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+  .segday button {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; border: none;
+    background: transparent; color: var(--ink-soft); padding: 6px 9px; cursor: pointer;
+  }
+  .segday button.on-work { background: var(--accent); color: #fff; }
+  .segday button.on-travel { background: var(--travel); color: #fff; }
+  .day.forced .segday { opacity: .45; pointer-events: none; }
+  .empty-days { font-size: 13px; color: var(--ink-soft); text-align: center; padding: 16px 0; }
+
+  /* fx bar */
+  .fxbar { margin: 14px 0 2px; }
+  .fxtoggle {
+    display: inline-flex; align-items: center; gap: 7px; font-family: "IBM Plex Sans", sans-serif;
+    font-size: 13px; font-weight: 600; color: #eaf3f8; cursor: pointer;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px; padding: 8px 14px;
+  }
+  .fxtoggle[aria-pressed="true"] { background: var(--money); border-color: var(--money); color: #04160d; }
+  .fxtoggle:active { transform: scale(.97); }
+  .fxrate {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-top: 10px; font-size: 12px; color: #9fc4d6;
+  }
+  .fxrate input {
+    width: 78px; font-family: "IBM Plex Mono", monospace; font-size: 14px; color: #eaf3f8;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px; padding: 6px 8px; -webkit-appearance: none; appearance: none;
+  }
+  .fxrate .refresh {
+    font-size: 12px; font-weight: 600; color: #eaf3f8; cursor: pointer;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px; padding: 6px 10px;
+  }
+  .fxrate .tag { font-family: "IBM Plex Mono", monospace; letter-spacing: .04em; }
+  .fxrate .tag.live { color: #4fe0a0; }
+  .fxrate .tag.manual { color: #e59a4f; }
+  .brl { color: var(--money); font-weight: 600; }
+  :root:not([data-theme="light"]) .result .brl, :root[data-theme="dark"] .result .brl { color: #46c88a; }
+  @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]) .result .brl { color: #4fe0a0; } }
+  .total .brl-line { display: block; font-size: 15px; margin-top: 2px; }
+
+  /* payments per month */
+  .paylist { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 14px; }
+  .paylist .plhead { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #9fc4d6; margin-bottom: 2px; }
+  .payrow {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; padding: 10px 12px;
+  }
+  .payrow .pdate { font-weight: 600; font-size: 14px; color: #eaf3f8; }
+  .payrow .pref { grid-column: 1; font-size: 11px; color: #9fc4d6; }
+  .payrow .pamt { grid-row: 1; grid-column: 2; font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 600; color: #eaf3f8; text-align: right; font-variant-numeric: tabular-nums; }
+  .payrow .pbrl { grid-row: 2; grid-column: 2; font-family: "IBM Plex Mono", monospace; font-size: 12px; text-align: right; }
+
+  /* results */
+  .result { background: var(--navy); color: #eaf3f8; border: none; }
+  :root[data-theme="dark"] .result, :root:not([data-theme="light"]) .result { background: var(--panel-2); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .result { background: var(--navy); } }
+  .result .phead { color: var(--accent-ink); }
+  .result.result--light-navy .phead { color: #7fd8ec; }
+  .totrow { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+  .totrow .tl { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9fc4d6; }
+  .total { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 34px; color: var(--money); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  :root:not([data-theme="light"]) .result .total, :root[data-theme="dark"] .result .total { color: #46c88a; }
+  @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]) .result .total { color: #4fe0a0; } }
+
+  .break { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .stat { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px 12px; }
+  .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #9fc4d6; }
+  .stat .v { font-family: "IBM Plex Mono", monospace; font-size: 17px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat .v small { font-size: 11px; color: #9fc4d6; font-weight: 500; }
+
+  .paybox { border-top: 1px solid rgba(255,255,255,.14); padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .paybox .pk { font-size: 12px; color: #9fc4d6; }
+  .paybox .pk b { display: block; color: #eaf3f8; font-size: 13px; font-weight: 600; margin-top: 2px; }
+  .paybox .pv { text-align: right; }
+  .paybox .pv .pd { font-family: "IBM Plex Mono", monospace; font-size: 18px; font-weight: 600; color: #eaf3f8; }
+  .paybox .pv .pw { font-size: 11px; color: #9fc4d6; text-transform: uppercase; letter-spacing: .04em; }
+
+  .note { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+  .foot { text-align: center; font-size: 11px; color: var(--ink-soft); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Cálculo de Pagamento</h1>
+      <span class="sub">Day rate · travel · faturamento</span>
+    </div>
+    <button class="themebtn" id="themebtn" type="button" aria-label="Alternar tema">◐</button>
+  </header>
+
+  <section class="panel">
+    <p class="phead"><span class="num">1</span> Período &amp; rate</p>
+    <div class="row2">
+      <label class="field"><span class="lbl">Início</span><input type="date" id="start"></label>
+      <label class="field"><span class="lbl">Fim</span><input type="date" id="end"></label>
+    </div>
+    <label class="field">
+      <span class="lbl">Day rate</span>
+      <div class="rate-wrap">
+        <span class="cur" id="curSign">£</span>
+        <input type="number" id="rate" inputmode="decimal" min="0" step="1" placeholder="0">
+      </div>
+    </label>
+    <label class="field" style="margin-bottom:0">
+      <span class="lbl">Moeda</span>
+      <select id="currency" class="cur-sel">
+        <option value="£">£ GBP</option>
+        <option value="$">$ USD</option>
+        <option value="€">€ EUR</option>
+        <option value="R$">R$ BRL</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="panel">
+    <p class="phead"><span class="num">2</span> Travel day</p>
+    <div class="switch">
+      <div class="txt">
+        <div class="t">Tem travel day</div>
+        <div class="d">Desmarque se não houve travel</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="hasTravel" checked>
+        <span class="track"></span>
+      </label>
+    </div>
+    <div id="pctGroup">
+      <div class="lbl" style="margin-top:16px">Travel day vale (% da day rate)</div>
+      <div class="seg" id="pctSeg" role="group" aria-label="Percentual travel day">
+        <button type="button" data-pct="50">50%</button>
+        <button type="button" data-pct="70" aria-pressed="true">70%</button>
+        <button type="button" data-pct="100">100%</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <p class="phead"><span class="num">3</span> Dias · work / travel</p>
+    <div class="dayhead">
+      <span class="note" id="dayCount">—</span>
+      <div class="bulk">
+        <button type="button" id="allWork">Todos work</button>
+        <button type="button" id="allTravel">Todos travel</button>
+      </div>
+    </div>
+    <div class="days" id="dayList"><div class="empty-days">Preencha início e fim para listar os dias.</div></div>
+  </section>
+
+  <section class="panel">
+    <p class="phead"><span class="num">4</span> Faturamento</p>
+    <label class="field" style="margin-bottom:0">
+      <span class="lbl">Empresa paga</span>
+      <select id="payDelay">
+        <option value="1" selected>Último dia útil do mês seguinte (30 dias)</option>
+        <option value="2">Último dia útil de 2 meses depois (60 dias)</option>
+        <option value="0">Último dia útil do próprio mês do invoice</option>
+      </select>
+    </label>
+    <p class="note" style="margin-top:12px">Cada mês trabalhado vira um invoice (fecha no último dia do mês) e um pagamento separado. Dias úteis descontam fins de semana e feriados bancários do Reino Unido (Inglaterra &amp; País de Gales).</p>
+  </section>
+
+  <section class="panel result" id="resultPanel">
+    <p class="phead">Resultado</p>
+    <div class="totrow">
+      <span class="tl">Total a receber</span>
+    </div>
+    <div class="total" id="totalOut">£0</div>
+    <div class="fxbar">
+      <button type="button" class="fxtoggle" id="fxToggle" aria-pressed="false">≈ Ver em R$</button>
+      <div class="fxrate" id="fxRate" hidden>
+        <span id="fxLabel">1 = R$</span>
+        <input type="number" id="fxInput" inputmode="decimal" min="0" step="0.01">
+        <button type="button" class="refresh" id="fxRefresh">↻ ao vivo</button>
+        <span class="tag manual" id="fxTag">manual</span>
+      </div>
+    </div>
+    <div class="break">
+      <div class="stat"><div class="k">Work days</div><div class="v" id="stWork">0 <small id="stWorkVal"></small></div></div>
+      <div class="stat"><div class="k">Travel days</div><div class="v" id="stTravel">0 <small id="stTravelVal"></small></div></div>
+    </div>
+    <div class="paylist" id="payList">
+      <div class="plhead">Pagamentos por mês</div>
+    </div>
+  </section>
+
+  <p class="foot">Robozinha do Matheus · cálculo local, nada sai do celular</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- UK (England & Wales) bank holidays 2025-2028 ----
+  var UK_HOLIDAYS = new Set([
+    "2025-01-01","2025-04-18","2025-04-21","2025-05-05","2025-05-26","2025-08-25","2025-12-25","2025-12-26",
+    "2026-01-01","2026-04-03","2026-04-06","2026-05-04","2026-05-25","2026-08-31","2026-12-25","2026-12-28",
+    "2027-01-01","2027-03-26","2027-03-29","2027-05-03","2027-05-31","2027-08-30","2027-12-27","2027-12-28",
+    "2028-01-03","2028-04-14","2028-04-17","2028-05-01","2028-05-29","2028-08-28","2028-12-25","2028-12-26"
+  ]);
+
+  var WD = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+  var MONTHS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+  function iso(d) {
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+  function parseISO(s) { var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function isWorkingDay(d) { var g = d.getDay(); return g !== 0 && g !== 6 && !UK_HOLIDAYS.has(iso(d)); }
+
+  // last working day of a given year/month (0-indexed month)
+  function lastWorkingDay(year, month) {
+    var d = new Date(year, month + 1, 0); // last calendar day
+    while (!isWorkingDay(d)) d.setDate(d.getDate() - 1);
+    return d;
+  }
+
+  var WEEKDAYS_FULL = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+
+  // ---- state ----
+  var state = { days: [], pct: 70 };
+
+  // symbol -> ISO code for FX
+  var CODE = { "£": "GBP", "$": "USD", "€": "EUR", "R$": "BRL" };
+  // approximate fallback rates (X BRL per 1 unit) — user-editable, clearly marked "manual"
+  var fx = { on: false, live: false, loading: false, rates: { GBP: 6.90, USD: 5.40, EUR: 5.90, BRL: 1 } };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var startEl = $("start"), endEl = $("end"), rateEl = $("rate"),
+      curEl = $("currency"), hasTravelEl = $("hasTravel"),
+      pctSeg = $("pctSeg"), pctGroup = $("pctGroup"),
+      dayList = $("dayList"), dayCount = $("dayCount");
+
+  function currency() { return curEl.value; }
+  function curCode() { return CODE[currency()] || "GBP"; }
+  function brlRate() { return fx.rates[curCode()] || 0; }
+
+  function fmtMoney(n) {
+    var s = (Math.round(n * 100) / 100);
+    var str = s.toLocaleString("en-GB", { minimumFractionDigits: (s % 1 ? 2 : 0), maximumFractionDigits: 2 });
+    return currency() + str;
+  }
+  function fmtBRL(nInSelected) {
+    var v = Math.round(nInSelected * brlRate() * 100) / 100;
+    return "R$" + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // rebuild day list when dates change
+  function rebuildDays() {
+    var sv = startEl.value, ev = endEl.value;
+    if (!sv || !ev) { state.days = []; renderDays(); return; }
+    var s = parseISO(sv), e = parseISO(ev);
+    if (e < s) { var t = s; s = e; e = t; }
+    var span = Math.round((e - s) / 86400000) + 1;
+    if (span > 400) span = 400;
+
+    // preserve existing choices by date
+    var prev = {}; state.days.forEach(function (d) { prev[d.iso] = d.type; });
+    var arr = [];
+    var cur = new Date(s);
+    for (var i = 0; i < span; i++) {
+      var key = iso(cur);
+      var type = prev[key] || "work";
+      arr.push({ iso: key, date: new Date(cur), type: type });
+      cur.setDate(cur.getDate() + 1);
+    }
+    // default: first & last day = travel (typical offshore mobilization), only if no prior choice
+    if (Object.keys(prev).length === 0 && arr.length >= 2) {
+      arr[0].type = "travel";
+      arr[arr.length - 1].type = "travel";
+    }
+    state.days = arr;
+    renderDays();
+  }
+
+  function travelActive() { return hasTravelEl.checked; }
+
+  function renderDays() {
+    if (!state.days.length) {
+      dayList.innerHTML = '<div class="empty-days">Preencha início e fim para listar os dias.</div>';
+      dayCount.textContent = "—";
+      calc(); return;
+    }
+    var forced = !travelActive();
+    var html = state.days.map(function (d, i) {
+      var g = d.date.getDay();
+      var weekend = (g === 0 || g === 6) || UK_HOLIDAYS.has(d.iso);
+      var eff = forced ? "work" : d.type;
+      var pv = eff === "travel" ? Math.round((rateNum() * state.pct / 100)) : rateNum();
+      return '<div class="day ' + (forced ? "forced " : "") + (weekend ? "weekend" : "") + '" data-i="' + i + '">' +
+        '<div class="dnum">' + String(i + 1).padStart(2, "0") + '</div>' +
+        '<div class="ddate">' + d.date.getDate() + " " + MONTHS[d.date.getMonth()] +
+          ' <span class="wd">' + WD[g] + '</span></div>' +
+        '<div class="segday" role="group">' +
+          '<button type="button" data-t="work" class="' + (eff === "work" ? "on-work" : "") + '">WORK</button>' +
+          '<button type="button" data-t="travel" class="' + (eff === "travel" ? "on-travel" : "") + '">TRAVEL</button>' +
+        '</div></div>';
+    }).join("");
+    dayList.innerHTML = html;
+
+    var w = 0, tr = 0;
+    state.days.forEach(function (d) { ((forced ? "work" : d.type) === "travel") ? tr++ : w++; });
+    dayCount.textContent = state.days.length + " dia" + (state.days.length > 1 ? "s" : "") +
+      " · " + w + " work / " + tr + " travel";
+    calc();
+  }
+
+  function rateNum() { var v = parseFloat(rateEl.value); return isNaN(v) || v < 0 ? 0 : v; }
+
+  function calc() {
+    var forced = !travelActive();
+    var rate = rateNum();
+    var work = 0, travel = 0;
+    state.days.forEach(function (d) {
+      if (!forced && d.type === "travel") travel++; else work++;
+    });
+    var workVal = work * rate;
+    var travelVal = travel * rate * state.pct / 100;
+    var total = workVal + travelVal;
+
+    var showBRL = fx.on && curCode() !== "BRL";
+    $("totalOut").innerHTML = fmtMoney(total) +
+      (showBRL ? '<span class="brl-line brl">≈ ' + fmtBRL(total) + "</span>" : "");
+    $("stWork").firstChild.nodeValue = work + " ";
+    $("stWorkVal").textContent = work ? fmtMoney(workVal) : "";
+    $("stTravel").firstChild.nodeValue = travel + " ";
+    $("stTravelVal").textContent = travel ? "@" + state.pct + "% · " + fmtMoney(travelVal) : "";
+
+    renderPayments(showBRL);
+  }
+
+  // group work by calendar month -> one invoice + one payment per month
+  function renderPayments(showBRL) {
+    var listEl = $("payList");
+    var forced = !travelActive();
+    var rate = rateNum();
+    var delay = parseInt($("payDelay").value, 10);
+
+    var groups = {}, order = [];
+    state.days.forEach(function (d) {
+      var eff = (!forced && d.type === "travel") ? "travel" : "work";
+      var val = eff === "travel" ? rate * state.pct / 100 : rate;
+      var key = d.date.getFullYear() + "-" + d.date.getMonth();
+      if (!groups[key]) { groups[key] = { y: d.date.getFullYear(), m: d.date.getMonth(), val: 0, work: 0, travel: 0 }; order.push(key); }
+      var g = groups[key]; g.val += val; if (eff === "travel") g.travel++; else g.work++;
+    });
+
+    if (!order.length) {
+      listEl.innerHTML = '<div class="plhead">Pagamentos por mês</div><div class="note" style="color:#9fc4d6">Preencha as datas.</div>';
+      return;
+    }
+
+    var rows = order.map(function (key) {
+      var g = groups[key];
+      var pm = g.m + delay, py = g.y + Math.floor(pm / 12);
+      pm = ((pm % 12) + 12) % 12;
+      var pd = lastWorkingDay(py, pm);
+      var wd = WEEKDAYS_FULL[pd.getDay()];
+      var brl = showBRL ? '<div class="pbrl brl">≈ ' + fmtBRL(g.val) + "</div>" : "";
+      return '<div class="payrow">' +
+        '<div class="pdate">' + pd.getDate() + " " + MONTHS[pd.getMonth()] + " " + py +
+          ' <span style="font-weight:400;color:#9fc4d6">(' + wd + ")</span></div>" +
+        '<div class="pamt">' + fmtMoney(g.val) + "</div>" +
+        '<div class="pref">ref. ' + MONTHS[g.m] + "/" + g.y + " · " + g.work + "w / " + g.travel + "t</div>" +
+        brl +
+      "</div>";
+    }).join("");
+    listEl.innerHTML = '<div class="plhead">Pagamentos por mês</div>' + rows;
+  }
+
+  // ---- FX ----
+  function updateFxControls() {
+    var isBRL = curCode() === "BRL";
+    $("fxToggle").hidden = isBRL;
+    if (isBRL) { fx.on = false; $("fxToggle").setAttribute("aria-pressed", "false"); $("fxRate").hidden = true; return; }
+    $("fxLabel").textContent = currency() + "1 = R$";
+    $("fxInput").value = brlRate();
+    var tag = $("fxTag");
+    tag.textContent = fx.live ? "ao vivo" : "manual";
+    tag.className = "tag " + (fx.live ? "live" : "manual");
+  }
+
+  function fetchRate() {
+    if (fx.loading) return;
+    var code = curCode();
+    if (code === "BRL") return;
+    fx.loading = true;
+    var tag = $("fxTag"); tag.textContent = "buscando…"; tag.className = "tag manual";
+    var ctrl = new AbortController();
+    var to = setTimeout(function () { ctrl.abort(); }, 6000);
+    fetch("https://open.er-api.com/v6/latest/" + code, { signal: ctrl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(to);
+        var v = j && j.rates && j.rates.BRL;
+        if (!v) throw new Error("no rate");
+        fx.rates[code] = v; fx.live = true; fx.loading = false;
+        updateFxControls(); calc();
+      })
+      .catch(function () {
+        clearTimeout(to);
+        fx.live = false; fx.loading = false;
+        var t = $("fxTag"); t.textContent = "sem conexão · manual"; t.className = "tag manual";
+      });
+  }
+
+  // ---- events ----
+  startEl.addEventListener("change", rebuildDays);
+  endEl.addEventListener("change", rebuildDays);
+  rateEl.addEventListener("input", renderDays);
+  curEl.addEventListener("change", function () {
+    $("curSign").textContent = currency();
+    fx.live = false;
+    updateFxControls();
+    if (fx.on && curCode() !== "BRL") fetchRate();
+    renderDays();
+  });
+
+  hasTravelEl.addEventListener("change", function () {
+    pctGroup.classList.toggle("pct-disabled", !hasTravelEl.checked);
+    renderDays();
+  });
+
+  pctSeg.addEventListener("click", function (e) {
+    var btn = e.target.closest("button"); if (!btn) return;
+    state.pct = parseInt(btn.dataset.pct, 10);
+    Array.prototype.forEach.call(pctSeg.children, function (b) {
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderDays();
+  });
+
+  dayList.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-t]"); if (!btn) return;
+    var row = btn.closest(".day"); if (!row || row.classList.contains("forced")) return;
+    var i = parseInt(row.dataset.i, 10);
+    state.days[i].type = btn.dataset.t;
+    renderDays();
+  });
+
+  $("allWork").addEventListener("click", function () {
+    state.days.forEach(function (d) { d.type = "work"; }); renderDays();
+  });
+  $("allTravel").addEventListener("click", function () {
+    if (!travelActive()) { hasTravelEl.checked = true; pctGroup.classList.remove("pct-disabled"); }
+    state.days.forEach(function (d) { d.type = "travel"; }); renderDays();
+  });
+
+  $("payDelay").addEventListener("change", calc);
+
+  // FX events
+  $("fxToggle").addEventListener("click", function () {
+    fx.on = !fx.on;
+    this.setAttribute("aria-pressed", fx.on ? "true" : "false");
+    this.textContent = fx.on ? "≈ Em R$ (ligado)" : "≈ Ver em R$";
+    $("fxRate").hidden = !fx.on;
+    if (fx.on && !fx.live && !fx.loading) fetchRate();
+    updateFxControls();
+    calc();
+  });
+  $("fxInput").addEventListener("input", function () {
+    var v = parseFloat(this.value);
+    if (!isNaN(v) && v >= 0) {
+      fx.rates[curCode()] = v; fx.live = false;
+      var t = $("fxTag"); t.textContent = "manual"; t.className = "tag manual";
+      calc();
+    }
+  });
+  $("fxRefresh").addEventListener("click", fetchRate);
+
+  // theme toggle
+  $("themebtn").addEventListener("click", function () {
+    var root = document.documentElement;
+    var cur = root.getAttribute("data-theme");
+    var next = cur === "dark" ? "light" : cur === "light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark");
+    root.setAttribute("data-theme", next);
+  });
+
+  // ---- seed with a realistic example so the page opens working ----
+  (function seed() {
+    startEl.value = "2026-08-24";
+    endEl.value = "2026-09-06";
+    rateEl.value = "650";
+    rebuildDays();
+  })();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
