@@ -257,7 +257,7 @@
       text(doc, (i ? "Supervisor" : "Operator") + " Signature:", b[0] + 2.4, sTop + 7.4, "normal", 6.6);
       text(doc, "Date: " + (d.date || ""), b[0] + 2.4, sTop + 37.0, "normal", 6.6);
     });
-    image(doc, me.signature, X[5] + 4, sTop + 10.5, 95, 18, "left", "bottom");
+    image(doc, me.signature, 64.8 + 4, sTop + 10.5, 95, 18, "left", "bottom");
     return doc;
   }
 
