@@ -5,6 +5,7 @@ App mobile (PWA) para calcular pagamento por day rate.
 **App ao vivo:** https://matheusai77.github.io/payment-calculator/
 
 ## O que faz
+- **Perfis salvos:** guarde valor (day rate), moeda, tipo de pagamento (prazo), configuração de travel day e cotação manual com um nome. Selecione um perfil para aplicar tudo de uma vez e preencha apenas datas e work/travel. Perfis e último perfil ativo ficam no `localStorage` do dispositivo; datas e marcações diárias não são salvas.
 - Datas de início e fim geram a lista de dias do período.
 - Day rate + moeda (£ / $ / € / R$).
 - Travel day ligado por padrão; percentual global de 50 / 70 / 100% aplicado a cada dia marcado como travel.

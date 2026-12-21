@@ -114,7 +114,7 @@
   .lbl { font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: .02em; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-  input[type="date"], input[type="number"], select {
+  input[type="date"], input[type="number"], input[type="text"], select {
     font-family: "IBM Plex Sans", sans-serif; font-size: 16px; color: var(--ink);
     background: var(--field); border: 1px solid var(--line-strong); border-radius: 10px;
     padding: 11px 12px; width: 100%; -webkit-appearance: none; appearance: none;
@@ -155,11 +155,21 @@
 
   .dayhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .bulk { display: flex; gap: 8px; }
-  .bulk button {
+  .bulk button, .profile-actions button, .profile-form button {
     font-size: 12px; font-weight: 600; border: 1px solid var(--line-strong); background: var(--panel-2);
     color: var(--ink-soft); border-radius: 8px; padding: 7px 10px; cursor: pointer;
   }
-  .bulk button:active { transform: scale(.96); }
+  .bulk button:active, .profile-actions button:active, .profile-form button:active { transform: scale(.96); }
+  .profile-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .profile-actions button { padding: 10px 6px; }
+  .profile-actions button.primary, .profile-form button.primary {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  .profile-actions button:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  .profile-form { display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; }
+  .profile-form .field { flex: 1; min-width: 0; margin: 0; }
+  .profile-form input { font-size: 16px; }
+  .profile-hint { margin: 10px 0 0; }
 
   .days { display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
   .day {
@@ -264,6 +274,30 @@
     </div>
     <button class="themebtn" id="themebtn" type="button" aria-label="Alternar tema">◐</button>
   </header>
+
+  <section class="panel">
+    <p class="phead"><span class="num">0</span> Perfil</p>
+    <label class="field" style="margin-bottom:0">
+      <span class="lbl">Perfil salvo</span>
+      <select id="profileSelect">
+        <option value="">— Personalizado —</option>
+      </select>
+    </label>
+    <div class="profile-actions">
+      <button type="button" id="profileNew">＋ Novo</button>
+      <button type="button" id="profileUpdate" disabled>Atualizar</button>
+      <button type="button" id="profileDelete" disabled>Excluir</button>
+    </div>
+    <div class="profile-form" id="profileForm" hidden>
+      <label class="field">
+        <span class="lbl">Nome do perfil</span>
+        <input type="text" id="profileName" maxlength="40" placeholder="Ex.: Cliente UK" autocomplete="off">
+      </label>
+      <button type="button" class="primary" id="profileSave">Salvar</button>
+      <button type="button" id="profileCancel">Cancelar</button>
+    </div>
+    <p class="note profile-hint" id="profileHint" aria-live="polite">Nenhum perfil salvo ainda.</p>
+  </section>
 
   <section class="panel">
     <p class="phead"><span class="num">1</span> Período &amp; rate</p>
@@ -394,7 +428,38 @@
   var WEEKDAYS_FULL = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 
   // ---- state ----
-  var state = { days: [], pct: 70 };
+  var state = { days: [], pct: 70, profileDirty: false };
+
+  // ---- profiles (saved locally on the device) ----
+  var STORAGE_KEY = "payment-calculator:profiles:v1";
+  var store = loadStore();
+
+  function loadStore() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (!parsed || !Array.isArray(parsed.profiles)) throw new Error("invalid store");
+      return {
+        profiles: parsed.profiles.filter(function (p) {
+          return p && typeof p.id === "string" && typeof p.name === "string";
+        }),
+        activeId: typeof parsed.activeId === "string" ? parsed.activeId : ""
+      };
+    } catch (e) {
+      return { profiles: [], activeId: "" };
+    }
+  }
+
+  function saveStore() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  function activeProfile() {
+    for (var i = 0; i < store.profiles.length; i++) {
+      if (store.profiles[i].id === store.activeId) return store.profiles[i];
+    }
+    return null;
+  }
 
   // symbol -> ISO code for FX
   var CODE = { "£": "GBP", "$": "USD", "€": "EUR", "R$": "BRL" };
@@ -580,13 +645,75 @@
       });
   }
 
+  // ---- profiles ----
+  function profileConfig() {
+    return {
+      rate: rateEl.value,
+      currency: curEl.value,
+      hasTravel: hasTravelEl.checked,
+      pct: state.pct,
+      payDelay: $("payDelay").value,
+      fxRate: brlRate()
+    };
+  }
+
+  function applyProfile(p) {
+    rateEl.value = p.rate != null ? p.rate : "";
+    curEl.value = p.currency || "£";
+    hasTravelEl.checked = p.hasTravel !== false;
+    state.pct = [50, 70, 100].indexOf(Number(p.pct)) >= 0 ? Number(p.pct) : 70;
+    $("payDelay").value = ["0", "1", "2"].indexOf(String(p.payDelay)) >= 0 ? String(p.payDelay) : "1";
+    if (typeof p.fxRate === "number" && isFinite(p.fxRate) && p.fxRate > 0) fx.rates[curCode()] = p.fxRate;
+    fx.live = false;
+
+    $("curSign").textContent = currency();
+    Array.prototype.forEach.call(pctSeg.children, function (b) {
+      b.setAttribute("aria-pressed", parseInt(b.dataset.pct, 10) === state.pct ? "true" : "false");
+    });
+    pctGroup.classList.toggle("pct-disabled", !hasTravelEl.checked);
+    updateFxControls();
+    state.profileDirty = false;
+    updateProfileUI();
+    renderDays();
+  }
+
+  function renderProfileSelect() {
+    var sel = $("profileSelect");
+    sel.textContent = "";
+    sel.appendChild(new Option("— Personalizado —", ""));
+    store.profiles.forEach(function (p) { sel.appendChild(new Option(p.name, p.id)); });
+    sel.value = store.activeId || "";
+  }
+
+  function updateProfileUI() {
+    renderProfileSelect();
+    var p = activeProfile();
+    $("profileUpdate").disabled = !p;
+    $("profileDelete").disabled = !p;
+    if (!p) {
+      $("profileHint").textContent = store.profiles.length
+        ? (store.profiles.length === 1 ? "1 perfil salvo · selecione para aplicar." : store.profiles.length + " perfis salvos · selecione para aplicar.")
+        : "Nenhum perfil salvo ainda.";
+      return;
+    }
+    $("profileHint").textContent = "Perfil ativo: " + p.name +
+      (state.profileDirty ? " · alterações não salvas (use Atualizar)" : " · pronto");
+  }
+
+  function markProfileDirty() {
+    if (!activeProfile() || state.profileDirty) return;
+    state.profileDirty = true;
+    updateProfileUI();
+  }
+
   // ---- events ----
   startEl.addEventListener("change", rebuildDays);
   endEl.addEventListener("change", rebuildDays);
-  rateEl.addEventListener("input", renderDays);
+  rateEl.addEventListener("input", function () { markProfileDirty(); renderDays(); });
   curEl.addEventListener("change", function () {
     $("curSign").textContent = currency();
     fx.live = false;
+    markProfileDirty();
     updateFxControls();
     if (fx.on && curCode() !== "BRL") fetchRate();
     renderDays();
@@ -594,12 +721,14 @@
 
   hasTravelEl.addEventListener("change", function () {
     pctGroup.classList.toggle("pct-disabled", !hasTravelEl.checked);
+    markProfileDirty();
     renderDays();
   });
 
   pctSeg.addEventListener("click", function (e) {
     var btn = e.target.closest("button"); if (!btn) return;
     state.pct = parseInt(btn.dataset.pct, 10);
+    markProfileDirty();
     Array.prototype.forEach.call(pctSeg.children, function (b) {
       b.setAttribute("aria-pressed", b === btn ? "true" : "false");
     });
@@ -622,7 +751,62 @@
     state.days.forEach(function (d) { d.type = "travel"; }); renderDays();
   });
 
-  $("payDelay").addEventListener("change", calc);
+  $("payDelay").addEventListener("change", function () { markProfileDirty(); calc(); });
+
+  // profile events
+  $("profileSelect").addEventListener("change", function () {
+    store.activeId = this.value;
+    saveStore();
+    var p = activeProfile();
+    if (p) applyProfile(p);
+    else { state.profileDirty = false; updateProfileUI(); calc(); }
+  });
+
+  $("profileNew").addEventListener("click", function () {
+    $("profileForm").hidden = false;
+    $("profileName").value = "";
+    $("profileName").focus();
+  });
+
+  $("profileCancel").addEventListener("click", function () { $("profileForm").hidden = true; });
+
+  $("profileSave").addEventListener("click", function () {
+    var name = $("profileName").value.trim();
+    if (!name) { $("profileName").focus(); return; }
+    var p = { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name };
+    var cfg = profileConfig();
+    for (var k in cfg) if (Object.prototype.hasOwnProperty.call(cfg, k)) p[k] = cfg[k];
+    store.profiles.push(p);
+    store.activeId = p.id;
+    saveStore();
+    $("profileForm").hidden = true;
+    updateProfileUI();
+    calc();
+  });
+
+  $("profileName").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("profileSave").click(); }
+  });
+
+  $("profileUpdate").addEventListener("click", function () {
+    var p = activeProfile(); if (!p) return;
+    var cfg = profileConfig();
+    for (var k in cfg) if (Object.prototype.hasOwnProperty.call(cfg, k)) p[k] = cfg[k];
+    saveStore();
+    state.profileDirty = false;
+    updateProfileUI();
+  });
+
+  $("profileDelete").addEventListener("click", function () {
+    var p = activeProfile(); if (!p) return;
+    if (!window.confirm('Excluir o perfil "' + p.name + '"?')) return;
+    store.profiles = store.profiles.filter(function (x) { return x.id !== p.id; });
+    store.activeId = "";
+    saveStore();
+    state.profileDirty = false;
+    updateProfileUI();
+    calc();
+  });
 
   // FX events
   $("fxToggle").addEventListener("click", function () {
@@ -659,6 +843,9 @@
     endEl.value = "2026-09-06";
     rateEl.value = "650";
     rebuildDays();
+    updateProfileUI();
+    var p = activeProfile();
+    if (p) applyProfile(p);
   })();
 })();
 </script>
