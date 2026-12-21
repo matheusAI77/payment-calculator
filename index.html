@@ -1242,6 +1242,7 @@
         '<div class="ea">' +
           (x.ccy !== code || stale ? '<button type="button" data-a="refx">↻ Cotação atual</button>' : "") +
           (x.ccy !== code ? '<button type="button" data-a="rate">Editar taxa</button>' : "") +
+          '<button type="button" data-a="desc">Editar descrição</button>' +
           '<button type="button" data-a="del">Excluir</button>' +
         "</div></div>";
     }).join("");
@@ -1260,6 +1261,11 @@
     if (a === "del") {
       if (!window.confirm('Excluir a despesa "' + x.desc + '"?')) return;
       state.expenses = state.expenses.filter(function (it) { return it.id !== id; });
+      calc();
+    } else if (a === "desc") {
+      var d = window.prompt("Descrição da despesa", x.desc);
+      if (d == null || !d.trim()) return;
+      x.desc = d.trim();
       calc();
     } else if (a === "rate") {
       var v = parseNum(window.prompt("1 " + x.ccy + " = ? " + target, x.target === target ? String(x.rate) : "") || "");

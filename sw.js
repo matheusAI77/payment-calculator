@@ -1,5 +1,5 @@
 /* Cálculo de Pagamento - service worker (offline support) */
-var CACHE = "pagamento-v3";
+var CACHE = "pagamento-v4";
 var SHELL = [
   "./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg",
   "./docs.js", "./vendor/jspdf.umd.min.js"
