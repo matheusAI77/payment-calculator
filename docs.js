@@ -255,7 +255,7 @@
       box(doc, b[0], sTop, b[1] - b[0], sH, THICK, BLACK);
       hline(doc, b[0], b[1], sTop + 29.6, THICK, BLACK);
       text(doc, (i ? "Supervisor" : "Operator") + " Signature:", b[0] + 2.4, sTop + 7.4, "normal", 6.6);
-      text(doc, "Date: " + (d.date || ""), b[0] + 2.4, sTop + 37.0, "normal", 6.6);
+      text(doc, "Date: " + (i ? "" : d.date || ""), b[0] + 2.4, sTop + 37.0, "normal", 6.6);
     });
     image(doc, me.signature, 64.8 + 4, sTop + 10.5, 95, 18, "left", "bottom");
     return doc;
