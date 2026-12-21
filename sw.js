@@ -1,6 +1,9 @@
 /* Cálculo de Pagamento - service worker (offline support) */
-var CACHE = "pagamento-v2";
-var SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg"];
+var CACHE = "pagamento-v3";
+var SHELL = [
+  "./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-maskable.svg",
+  "./docs.js", "./vendor/jspdf.umd.min.js"
+];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(

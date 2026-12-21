@@ -113,6 +113,8 @@
   label.field:last-child { margin-bottom: 0; }
   .lbl { font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: .02em; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .row2 > * { min-width: 0; }
+  input[type="date"] { min-width: 0; }
 
   input[type="date"], input[type="number"], input[type="text"], select {
     font-family: "IBM Plex Sans", sans-serif; font-size: 16px; color: var(--ink);
@@ -263,6 +265,84 @@
 
   .note { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
   .foot { text-align: center; font-size: 11px; color: var(--ink-soft); letter-spacing: .04em; }
+
+  /* job, expenses, document data */
+  textarea {
+    font-family: "IBM Plex Sans", sans-serif; font-size: 16px; color: var(--ink); line-height: 1.4;
+    background: var(--field); border: 1px solid var(--line-strong); border-radius: 10px;
+    padding: 11px 12px; width: 100%; resize: vertical; min-height: 130px;
+  }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .btn {
+    font-family: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line-strong);
+    background: var(--panel-2); color: var(--ink-soft); border-radius: 8px; padding: 9px 12px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.wide { width: 100%; padding: 12px; font-size: 14px; }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filebtn { position: relative; overflow: hidden; }
+  .filebtn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+  details.panel > summary { list-style: none; cursor: pointer; margin: 0; }
+  details.panel > summary::-webkit-details-marker { display: none; }
+  details.panel[open] > summary { margin-bottom: 14px; }
+  summary .chev { margin-left: auto; font-size: 16px; transition: transform .15s; }
+  details[open] summary .chev { transform: rotate(90deg); }
+  .subhead {
+    font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+    margin: 20px 0 12px; padding-top: 16px; border-top: 1px solid var(--line);
+  }
+  .subhead.first { margin-top: 0; padding-top: 0; border-top: none; }
+  .imgfield { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .imgfield .lbl { flex-basis: 100%; }
+  .imgfield img { max-height: 46px; max-width: 170px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 3px; }
+  .msg { font-size: 12px; margin: 10px 0 0; color: var(--ink-soft); }
+  .msg.err { color: var(--travel); }
+  .explist { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .exp {
+    display: grid; grid-template-columns: 1fr auto; gap: 2px 10px;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  }
+  .exp .ed { font-size: 14px; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+  .exp .ed b { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); font-weight: 600; margin-right: 6px; }
+  .exp .ev { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 15px; color: var(--money); text-align: right; white-space: nowrap; }
+  .exp .es { grid-column: 1 / -1; font-size: 11px; color: var(--ink-soft); font-family: "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+  .exp .es.warn { color: var(--travel); font-family: inherit; }
+  .exp .ea { grid-column: 1 / -1; display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .exp .ea button {
+    font-size: 11px; font-weight: 600; border: 1px solid var(--line-strong); background: var(--panel);
+    color: var(--ink-soft); border-radius: 7px; padding: 6px 9px; cursor: pointer;
+  }
+  .stat.span2 { grid-column: 1 / -1; }
+
+  /* per-month documents (inside the dark results panel) */
+  .payrow .pdocs {
+    grid-column: 1 / -1; justify-self: start; margin-top: 6px; font-family: inherit; font-size: 12px; font-weight: 600;
+    color: #eaf3f8; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px; padding: 7px 11px; cursor: pointer;
+  }
+  .docpanel {
+    grid-column: 1 / -1; margin-top: 8px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,.2);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .docpanel .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .docpanel label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #9fc4d6; min-width: 0; }
+  .docpanel .full { grid-column: 1 / -1; }
+  .docpanel input {
+    font-family: "IBM Plex Mono", monospace; font-size: 16px; color: #eaf3f8; color-scheme: dark;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 8px;
+    padding: 7px 8px; width: 100%; min-width: 0; -webkit-appearance: none; appearance: none;
+  }
+  .docpanel .dbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .docpanel .dbtns button {
+    font-family: inherit; font-size: 13px; font-weight: 600; color: #04160d; background: #4fe0a0;
+    border: none; border-radius: 8px; padding: 11px 8px; cursor: pointer;
+  }
+  .docpanel .dbtns button.sec { background: rgba(255,255,255,.12); color: #eaf3f8; border: 1px solid rgba(255,255,255,.22); }
+  .docpanel .dbtns button:active { transform: scale(.97); }
+  .docpanel .dmsg { font-size: 12px; color: #f0b27a; }
 </style>
 </head>
 <body>
@@ -370,6 +450,65 @@
     <p class="note" style="margin-top:12px">Cada mês trabalhado vira um invoice (fecha no último dia do mês) e um pagamento separado. Dias úteis descontam fins de semana e feriados bancários do Reino Unido (Inglaterra &amp; País de Gales).</p>
   </section>
 
+  <section class="panel">
+    <p class="phead"><span class="num">5</span> Trabalho</p>
+    <div class="row2">
+      <label class="field"><span class="lbl">Project code</span><input type="text" id="jobProject" autocomplete="off" placeholder="Ex.: 12345"></label>
+      <label class="field"><span class="lbl">Vessel / place</span><input type="text" id="jobVessel" autocomplete="off" placeholder="Nome do navio"></label>
+    </div>
+    <label class="field"><span class="lbl">Location</span><input type="text" id="jobLocation" autocomplete="off" placeholder="País / campo"></label>
+    <label class="field"><span class="lbl">Linha "Project, vessel &amp; location" do invoice (opcional)</span><input type="text" id="jobLine" autocomplete="off" placeholder="code, vessel - location"></label>
+    <button type="button" class="btn wide" id="jobNew">Novo trabalho (limpa datas, dias e despesas)</button>
+  </section>
+
+  <section class="panel">
+    <p class="phead"><span class="num">6</span> Despesas</p>
+    <div class="row2">
+      <label class="field"><span class="lbl">Data</span><input type="date" id="expDate"></label>
+      <label class="field"><span class="lbl">Moeda original</span><input type="text" id="expCcy" list="ccyList" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="USD"></label>
+    </div>
+    <label class="field"><span class="lbl">Descrição (vai no refund, em inglês)</span><input type="text" id="expDesc" autocomplete="off" placeholder="Ex.: Taxi from airport to home"></label>
+    <div class="row2">
+      <label class="field"><span class="lbl">Valor na moeda original</span><input type="number" id="expAmount" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></label>
+      <label class="field" id="expManualWrap" hidden><span class="lbl" id="expManualLbl">Taxa manual</span><input type="number" id="expManual" inputmode="decimal" min="0" step="any"></label>
+    </div>
+    <button type="button" class="btn primary wide" id="expAdd">＋ Adicionar despesa</button>
+    <p class="msg" id="expMsg" aria-live="polite">Converte pela cotação do momento para a moeda do invoice e guarda o valor convertido.</p>
+    <div class="explist" id="expList"></div>
+    <datalist id="ccyList">
+      <option value="EUR"><option value="USD"><option value="GBP"><option value="BRL"><option value="NOK">
+      <option value="AED"><option value="LYD"><option value="QAR"><option value="SAR"><option value="EGP">
+      <option value="TRY"><option value="SGD"><option value="AUD"><option value="CAD"><option value="CHF">
+    </datalist>
+  </section>
+
+  <details class="panel" id="docsPanel">
+    <summary class="phead"><span class="num">7</span> Dados dos documentos <span class="chev" aria-hidden="true">›</span></summary>
+    <p class="subhead first">Meus dados</p>
+    <div id="meFields"></div>
+    <div class="imgfield">
+      <span class="lbl">Assinatura (timesheet e refund)</span>
+      <img id="sigPreview" alt="Assinatura" hidden>
+      <label class="btn filebtn">Escolher imagem<input type="file" id="sigFile" accept="image/*"></label>
+      <button type="button" class="btn" id="sigClear" hidden>Remover</button>
+    </div>
+    <p class="subhead">Cliente (salvo no perfil)</p>
+    <label class="field"><span class="lbl">Bloco "To:" do invoice</span><textarea id="clientTo" rows="7" placeholder="Empresa&#10;Endereço&#10;Cidade, CEP&#10;País&#10;&#10;VAT: ..."></textarea></label>
+    <div class="imgfield">
+      <span class="lbl">Logo do cliente (timesheet e refund)</span>
+      <img id="logoPreview" alt="Logo" hidden>
+      <label class="btn filebtn">Escolher imagem<input type="file" id="logoFile" accept="image/*"></label>
+      <button type="button" class="btn" id="logoClear" hidden>Remover</button>
+    </div>
+    <p class="note">Depois de mudar cliente ou logo, toque <b>Atualizar</b> no perfil para gravar nele.</p>
+    <p class="subhead">Backup</p>
+    <div class="btnrow">
+      <button type="button" class="btn" id="backupExport">Exportar backup</button>
+      <label class="btn filebtn">Importar arquivo<input type="file" id="backupImport" accept="application/json,.json"></label>
+    </div>
+    <p class="msg" id="backupMsg" aria-live="polite">Tudo fica só neste aparelho. Exporte um backup de vez em quando: limpar os dados do navegador apaga tudo.</p>
+  </details>
+
   <section class="panel result" id="resultPanel">
     <p class="phead">Resultado</p>
     <div class="totrow">
@@ -388,6 +527,7 @@
     <div class="break">
       <div class="stat"><div class="k">Work days</div><div class="v" id="stWork">0 <small id="stWorkVal"></small></div></div>
       <div class="stat"><div class="k">Travel days</div><div class="v" id="stTravel">0 <small id="stTravelVal"></small></div></div>
+      <div class="stat span2" id="stExpWrap" hidden><div class="k">Despesas</div><div class="v" id="stExp">0 <small id="stExpVal"></small></div></div>
     </div>
     <div class="paylist" id="payList">
       <div class="plhead">Pagamentos por mês</div>
@@ -397,6 +537,8 @@
   <p class="foot">Robozinha do Matheus · cálculo local, nada sai do celular</p>
 </div>
 
+<script src="./vendor/jspdf.umd.min.js"></script>
+<script src="./docs.js"></script>
 <script>
 (function () {
   "use strict";
@@ -428,7 +570,10 @@
   var WEEKDAYS_FULL = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 
   // ---- state ----
-  var state = { days: [], pct: 70, profileDirty: false };
+  var state = {
+    days: [], pct: 70, profileDirty: false,
+    expenses: [], invoiceNos: {}, groups: {}, openDocs: {}, docOpts: {}
+  };
 
   // ---- profiles (saved locally on the device) ----
   var STORAGE_KEY = "payment-calculator:profiles:v1";
@@ -461,6 +606,32 @@
     return null;
   }
 
+  // ---- personal data, current job and FX cache (all local to the device) ----
+  var ME_KEY = "payment-calculator:me:v1";
+  var JOB_KEY = "payment-calculator:job:v1";
+  var FX_KEY = "payment-calculator:fx:v1";
+
+  function loadJSON(key, def) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      var v = raw ? JSON.parse(raw) : null;
+      return v && typeof v === "object" ? v : def;
+    } catch (e) { return def; }
+  }
+  function saveJSON(key, v) {
+    try { window.localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; }
+  }
+
+  var me = loadJSON(ME_KEY, {});
+  var job = loadJSON(JOB_KEY, null);
+  var fxCache = loadJSON(FX_KEY, {});
+  var clientLogo = null;
+  var restoring = false;
+
+  function saveMe() {
+    if (!saveJSON(ME_KEY, me)) backupMsg("Não consegui salvar (memória cheia?). Tente uma imagem menor.", true);
+  }
+
   // symbol -> ISO code for FX
   var CODE = { "£": "GBP", "$": "USD", "€": "EUR", "R$": "BRL" };
   // approximate fallback rates (X BRL per 1 unit) — user-editable, clearly marked "manual"
@@ -487,7 +658,8 @@
   }
 
   // rebuild day list when dates change
-  function rebuildDays() {
+  function rebuildDays(initTypes) {
+    updateExpBounds();
     var sv = startEl.value, ev = endEl.value;
     if (!sv || !ev) { state.days = []; renderDays(); return; }
     var s = parseISO(sv), e = parseISO(ev);
@@ -495,8 +667,10 @@
     var span = Math.round((e - s) / 86400000) + 1;
     if (span > 400) span = 400;
 
-    // preserve existing choices by date
-    var prev = {}; state.days.forEach(function (d) { prev[d.iso] = d.type; });
+    // preserve existing choices by date (or the saved ones when restoring a job)
+    var prev = {};
+    if (initTypes) prev = initTypes;
+    else state.days.forEach(function (d) { prev[d.iso] = d.type; });
     var arr = [];
     var cur = new Date(s);
     for (var i = 0; i < span; i++) {
@@ -548,6 +722,20 @@
 
   function rateNum() { var v = parseFloat(rateEl.value); return isNaN(v) || v < 0 ? 0 : v; }
 
+  function round2(n) { return Math.round(n * 100) / 100; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmt2(n) { return n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fmtCode(v, code) { return code === curCode() ? fmtMoney(v) : code + " " + fmt2(v); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  // expenses converted to the current invoice currency (others wait for a re-conversion)
+  function activeExpenses() {
+    var c = curCode();
+    return state.expenses.filter(function (x) { return x.target === c; });
+  }
+
   function calc() {
     var forced = !travelActive();
     var rate = rateNum();
@@ -557,7 +745,9 @@
     });
     var workVal = work * rate;
     var travelVal = travel * rate * state.pct / 100;
-    var total = workVal + travelVal;
+    var exps = activeExpenses();
+    var expVal = exps.reduce(function (s, x) { return s + x.value; }, 0);
+    var total = workVal + travelVal + expVal;
 
     var showBRL = fx.on && curCode() !== "BRL";
     $("totalOut").innerHTML = fmtMoney(total) +
@@ -566,9 +756,16 @@
     $("stWorkVal").textContent = work ? fmtMoney(workVal) : "";
     $("stTravel").firstChild.nodeValue = travel + " ";
     $("stTravelVal").textContent = travel ? "@" + state.pct + "% · " + fmtMoney(travelVal) : "";
+    $("stExpWrap").hidden = !state.expenses.length;
+    $("stExp").firstChild.nodeValue = exps.length + " ";
+    $("stExpVal").textContent = expVal ? fmtMoney(expVal) : "";
 
     renderPayments(showBRL);
+    renderExpenses();
+    saveJob();
   }
+
+  function monthKey(y, m) { return y + "-" + pad2(m + 1); }
 
   // group work by calendar month -> one invoice + one payment per month
   function renderPayments(showBRL) {
@@ -577,14 +774,26 @@
     var rate = rateNum();
     var delay = parseInt($("payDelay").value, 10);
 
-    var groups = {}, order = [];
+    var groups = {};
+    function grp(y, m) {
+      var k = monthKey(y, m);
+      if (!groups[k]) groups[k] = { key: k, y: y, m: m, val: 0, work: 0, travel: 0, days: [], exps: [], expVal: 0 };
+      return groups[k];
+    }
     state.days.forEach(function (d) {
       var eff = (!forced && d.type === "travel") ? "travel" : "work";
-      var val = eff === "travel" ? rate * state.pct / 100 : rate;
-      var key = d.date.getFullYear() + "-" + d.date.getMonth();
-      if (!groups[key]) { groups[key] = { y: d.date.getFullYear(), m: d.date.getMonth(), val: 0, work: 0, travel: 0 }; order.push(key); }
-      var g = groups[key]; g.val += val; if (eff === "travel") g.travel++; else g.work++;
+      var g = grp(d.date.getFullYear(), d.date.getMonth());
+      g.val += eff === "travel" ? rate * state.pct / 100 : rate;
+      if (eff === "travel") g.travel++; else g.work++;
+      g.days.push({ date: d.date, type: eff });
     });
+    activeExpenses().forEach(function (x) {
+      var dt = parseISO(x.date);
+      var g = grp(dt.getFullYear(), dt.getMonth());
+      g.exps.push(x); g.expVal += x.value; g.val += x.value;
+    });
+    state.groups = groups;
+    var order = Object.keys(groups).sort();
 
     if (!order.length) {
       listEl.innerHTML = '<div class="plhead">Pagamentos por mês</div><div class="note" style="color:#9fc4d6">Preencha as datas.</div>';
@@ -598,12 +807,17 @@
       var pd = lastWorkingDay(py, pm);
       var wd = WEEKDAYS_FULL[pd.getDay()];
       var brl = showBRL ? '<div class="pbrl brl">≈ ' + fmtBRL(g.val) + "</div>" : "";
+      var open = !!state.openDocs[key];
       return '<div class="payrow">' +
         '<div class="pdate">' + pd.getDate() + " " + MONTHS[pd.getMonth()] + " " + py +
           ' <span style="font-weight:400;color:#9fc4d6">(' + wd + ")</span></div>" +
         '<div class="pamt">' + fmtMoney(g.val) + "</div>" +
-        '<div class="pref">ref. ' + MONTHS[g.m] + "/" + g.y + " · " + g.work + "w / " + g.travel + "t</div>" +
+        '<div class="pref">ref. ' + MONTHS[g.m] + "/" + g.y + " · " + g.work + "w / " + g.travel + "t" +
+          (g.exps.length ? " · despesas " + fmtMoney(g.expVal) : "") + "</div>" +
         brl +
+        '<button type="button" class="pdocs" data-k="' + key + '" aria-expanded="' + open + '">' +
+          (open ? "▾ Documentos" : "▸ Documentos (PDF)") + "</button>" +
+        (open ? docPanelHTML(g) : "") +
       "</div>";
     }).join("");
     listEl.innerHTML = '<div class="plhead">Pagamentos por mês</div>' + rows;
@@ -653,8 +867,22 @@
       hasTravel: hasTravelEl.checked,
       pct: state.pct,
       payDelay: $("payDelay").value,
-      fxRate: brlRate()
+      fxRate: brlRate(),
+      clientTo: $("clientTo").value,
+      logo: clientLogo
     };
+  }
+
+  function norm(v) { return v == null ? "" : String(v); }
+  function isDirtyVsProfile() {
+    var p = activeProfile();
+    if (!p) return false;
+    var c = profileConfig();
+    return Object.keys(c).some(function (k) {
+      if (k === "fxRate") return false;
+      if ((k === "clientTo" || k === "logo") && p[k] === undefined) return false; // older profiles
+      return norm(c[k]) !== norm(p[k]);
+    });
   }
 
   function applyProfile(p) {
@@ -665,6 +893,8 @@
     $("payDelay").value = ["0", "1", "2"].indexOf(String(p.payDelay)) >= 0 ? String(p.payDelay) : "1";
     if (typeof p.fxRate === "number" && isFinite(p.fxRate) && p.fxRate > 0) fx.rates[curCode()] = p.fxRate;
     fx.live = false;
+    if (typeof p.clientTo === "string") $("clientTo").value = p.clientTo;
+    if (p.logo !== undefined) { clientLogo = typeof p.logo === "string" ? p.logo : null; setPreview("logo", clientLogo); }
 
     $("curSign").textContent = currency();
     Array.prototype.forEach.call(pctSeg.children, function (b) {
@@ -701,14 +931,16 @@
   }
 
   function markProfileDirty() {
-    if (!activeProfile() || state.profileDirty) return;
-    state.profileDirty = true;
+    if (!activeProfile()) return;
+    var dirty = isDirtyVsProfile();
+    if (dirty === state.profileDirty) return;
+    state.profileDirty = dirty;
     updateProfileUI();
   }
 
   // ---- events ----
-  startEl.addEventListener("change", rebuildDays);
-  endEl.addEventListener("change", rebuildDays);
+  startEl.addEventListener("change", function () { rebuildDays(); });
+  endEl.addEventListener("change", function () { rebuildDays(); });
   rateEl.addEventListener("input", function () { markProfileDirty(); renderDays(); });
   curEl.addEventListener("change", function () {
     $("curSign").textContent = currency();
@@ -828,6 +1060,616 @@
   });
   $("fxRefresh").addEventListener("click", fetchRate);
 
+  // =================================================================
+  // job persistence
+  // =================================================================
+  function jobFields() {
+    return {
+      project: $("jobProject").value.trim(),
+      vessel: $("jobVessel").value.trim(),
+      location: $("jobLocation").value.trim(),
+      projectLine: $("jobLine").value.trim()
+    };
+  }
+  function autoProjectLine() {
+    var f = jobFields();
+    var s = [f.project, f.vessel].filter(Boolean).join(", ");
+    return f.location ? (s ? s + " - " + f.location : f.location) : s;
+  }
+  function projectLine() { return jobFields().projectLine || autoProjectLine(); }
+
+  function saveJob() {
+    if (restoring) return;
+    var types = {};
+    state.days.forEach(function (d) { types[d.iso] = d.type; });
+    var f = jobFields();
+    job = {
+      start: startEl.value, end: endEl.value, types: types, cfg: profileConfig(),
+      project: f.project, vessel: f.vessel, location: f.location, projectLine: f.projectLine,
+      expenses: state.expenses, invoiceNos: state.invoiceNos
+    };
+    saveJSON(JOB_KEY, job);
+  }
+
+  function validExpense(x) {
+    return x && typeof x.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
+      typeof x.value === "number" && isFinite(x.value) && typeof x.target === "string";
+  }
+
+  function restoreJob(j) {
+    restoring = true;
+    startEl.value = j.start || "";
+    endEl.value = j.end || "";
+    $("jobProject").value = j.project || "";
+    $("jobVessel").value = j.vessel || "";
+    $("jobLocation").value = j.location || "";
+    $("jobLine").value = j.projectLine || "";
+    state.expenses = Array.isArray(j.expenses) ? j.expenses.filter(validExpense) : [];
+    state.invoiceNos = j.invoiceNos && typeof j.invoiceNos === "object" ? j.invoiceNos : {};
+    state.docOpts = {}; state.openDocs = {};
+    state.days = [];
+    rebuildDays(j.types && typeof j.types === "object" ? j.types : {});
+    if (j.cfg && typeof j.cfg === "object") applyProfile(j.cfg);
+    restoring = false;
+    state.profileDirty = isDirtyVsProfile();
+    updateProfileUI();
+    updateLinePlaceholder();
+    calc();
+  }
+
+  function updateLinePlaceholder() {
+    $("jobLine").placeholder = autoProjectLine() || "code, vessel - location";
+  }
+
+  ["jobProject", "jobVessel", "jobLocation", "jobLine"].forEach(function (id) {
+    $(id).addEventListener("input", function () { updateLinePlaceholder(); saveJob(); });
+  });
+
+  $("jobNew").addEventListener("click", function () {
+    if (!window.confirm("Começar um trabalho novo? Datas, dias, despesas e números de invoice deste trabalho serão apagados. Exporte um backup antes se quiser guardar.")) return;
+    startEl.value = ""; endEl.value = "";
+    $("jobLine").value = ""; $("expDate").value = "";
+    state.days = []; state.expenses = []; state.invoiceNos = {}; state.docOpts = {}; state.openDocs = {};
+    updateLinePlaceholder();
+    rebuildDays();
+  });
+
+  // =================================================================
+  // expenses: original currency -> invoice currency at today's rate
+  // =================================================================
+  var CCY_RE = /^[A-Z]{3}$/;
+
+  function expMsg(t, err) {
+    var el = $("expMsg");
+    el.textContent = t || "";
+    el.className = "msg" + (err ? " err" : "");
+  }
+
+  function updateExpBounds() {
+    var e = $("expDate");
+    e.min = startEl.value || "";
+    e.max = endEl.value || "";
+    if (endEl.value && (!e.value || (e.min && e.value < e.min) || e.value > e.max)) e.value = endEl.value;
+  }
+
+  function fetchRates(base) {
+    var ctrl = new AbortController();
+    var to = setTimeout(function () { ctrl.abort(); }, 6000);
+    return fetch("https://open.er-api.com/v6/latest/" + base, { signal: ctrl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(to);
+        if (!j || j.result === "error" || !j.rates) throw new Error("no rates");
+        fxCache[base] = { at: Date.now(), rates: j.rates };
+        saveJSON(FX_KEY, fxCache);
+        return j.rates;
+      }, function (e) { clearTimeout(to); throw e; });
+  }
+
+  // resolves { rate, source: same|live|cache, at }
+  function getRate(from, to) {
+    if (from === to) return Promise.resolve({ rate: 1, source: "same", at: Date.now() });
+    return fetchRates(from).then(function (rates) {
+      if (!rates[to]) throw new Error("no rate");
+      return { rate: rates[to], source: "live", at: Date.now() };
+    }).catch(function () {
+      var a = fxCache[from], b = fxCache[to];
+      if (a && a.rates && a.rates[to]) return { rate: a.rates[to], source: "cache", at: a.at };
+      if (b && b.rates && b.rates[from]) return { rate: 1 / b.rates[from], source: "cache", at: b.at };
+      throw new Error("no rate");
+    });
+  }
+
+  function fmtStamp(ms) {
+    var d = new Date(ms);
+    return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function fmtRateNum(r) { return String(+r.toPrecision(6)); }
+  function uid() { return "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function parseNum(s) { return parseFloat(String(s).replace(",", ".")); }
+
+  function sortExpenses() {
+    state.expenses.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+
+  function addExpense() {
+    var date = $("expDate").value, desc = $("expDesc").value.trim();
+    var ccy = $("expCcy").value.trim().toUpperCase(), amount = parseNum($("expAmount").value);
+    if (!date || !desc || !CCY_RE.test(ccy) || !(amount > 0)) {
+      expMsg("Preencha data, descrição, moeda (3 letras, ex.: USD) e valor.", true);
+      return;
+    }
+    var target = curCode();
+    var manual = parseNum($("expManual").value);
+    var useManual = !$("expManualWrap").hidden && manual > 0;
+    var p = useManual ? Promise.resolve({ rate: manual, source: "manual", at: Date.now() }) : getRate(ccy, target);
+    $("expAdd").disabled = true;
+    if (!useManual && ccy !== target) expMsg("Buscando câmbio " + ccy + " → " + target + "…");
+    p.then(function (r) {
+      state.expenses.push({
+        id: uid(), date: date, desc: desc, ccy: ccy, amount: amount,
+        rate: r.rate, target: target, source: r.source, at: r.at, value: round2(amount * r.rate)
+      });
+      sortExpenses();
+      $("expDesc").value = ""; $("expAmount").value = ""; $("expManual").value = "";
+      $("expManualWrap").hidden = true;
+      expMsg(r.source === "cache" ? "Sem conexão: usei a última cotação salva (" + fmtStamp(r.at) + "). Toque ↻ depois para atualizar." : "");
+      calc();
+    }, function () {
+      $("expManualLbl").textContent = "1 " + ccy + " = ? " + target;
+      $("expManualWrap").hidden = false;
+      expMsg("Sem cotação para " + ccy + " → " + target + " (offline ou moeda desconhecida). Digite a taxa e toque Adicionar de novo.", true);
+      $("expManual").focus();
+    }).then(function () { $("expAdd").disabled = false; });
+  }
+
+  function renderExpenses() {
+    var el = $("expList"), code = curCode();
+    if (!state.expenses.length) { el.innerHTML = ""; return; }
+    el.innerHTML = state.expenses.map(function (x) {
+      var p = x.date.split("-");
+      var src = x.source === "same" ? "mesma moeda" :
+        (x.source === "live" ? "ao vivo " : x.source === "cache" ? "cache " : "manual ") + fmtStamp(x.at);
+      var sub = x.ccy + " " + fmt2(x.amount) +
+        (x.ccy !== x.target ? " · 1 " + x.ccy + " = " + fmtRateNum(x.rate) + " " + x.target : "") + " · " + src;
+      var stale = x.target !== code;
+      return '<div class="exp" data-id="' + esc(x.id) + '">' +
+        '<div class="ed"><b>' + p[2] + "/" + p[1] + "</b>" + esc(x.desc) + "</div>" +
+        '<div class="ev">' + esc(fmtCode(x.value, x.target)) + "</div>" +
+        '<div class="es">' + esc(sub) + "</div>" +
+        (stale ? '<div class="es warn">Convertida para ' + esc(x.target) + ", mas o invoice está em " + code +
+          ". Fora do total até reconverter (↻).</div>" : "") +
+        '<div class="ea">' +
+          (x.ccy !== code || stale ? '<button type="button" data-a="refx">↻ Cotação atual</button>' : "") +
+          (x.ccy !== code ? '<button type="button" data-a="rate">Editar taxa</button>' : "") +
+          '<button type="button" data-a="del">Excluir</button>' +
+        "</div></div>";
+    }).join("");
+  }
+
+  $("expAdd").addEventListener("click", addExpense);
+  $("expCcy").addEventListener("input", function () { $("expManualWrap").hidden = true; $("expManual").value = ""; });
+  $("expAmount").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); addExpense(); } });
+
+  $("expList").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-a]"); if (!btn) return;
+    var id = btn.closest(".exp").dataset.id, x = null;
+    state.expenses.forEach(function (it) { if (it.id === id) x = it; });
+    if (!x) return;
+    var target = curCode(), a = btn.dataset.a;
+    if (a === "del") {
+      if (!window.confirm('Excluir a despesa "' + x.desc + '"?')) return;
+      state.expenses = state.expenses.filter(function (it) { return it.id !== id; });
+      calc();
+    } else if (a === "rate") {
+      var v = parseNum(window.prompt("1 " + x.ccy + " = ? " + target, x.target === target ? String(x.rate) : "") || "");
+      if (!(v > 0)) return;
+      x.rate = v; x.target = target; x.source = "manual"; x.at = Date.now(); x.value = round2(x.amount * v);
+      calc();
+    } else if (a === "refx") {
+      btn.disabled = true; btn.textContent = "buscando…";
+      getRate(x.ccy, target).then(function (r) {
+        x.rate = r.rate; x.target = target; x.source = r.source; x.at = r.at; x.value = round2(x.amount * r.rate);
+        expMsg(r.source === "cache" ? "Sem conexão: usei a última cotação salva (" + fmtStamp(r.at) + ")." : "");
+        calc();
+      }, function () {
+        expMsg("Sem conexão e sem cotação salva para " + x.ccy + " → " + target + ". Use Editar taxa.", true);
+        renderExpenses();
+      });
+    }
+  });
+
+  // =================================================================
+  // my data (global) + client (per profile) + images
+  // =================================================================
+  var ME_DEF = [
+    ["fullName", "Nome completo (timesheet e refund)", "Nome Sobrenome"],
+    ["invoiceName", "Nome no invoice", "SOBRENOME Nome"],
+    ["fileName", "Nome nos arquivos PDF", "Nome Sobrenome"],
+    ["position", "Função (timesheet)", "ROV Pilot"],
+    ["address1", "Endereço linha 1", ""],
+    ["address2", "Endereço linha 2", ""],
+    ["address3", "Endereço linha 3", ""],
+    ["passport", "Passaporte", ""],
+    ["ltdCode", "LTD code (CNPJ)", ""],
+    ["accountName", "Account name", ""],
+    ["bankName", "Bank name", ""],
+    ["bankAddress", "Bank address", ""],
+    ["ibanUsd", "IBAN (USD)", ""],
+    ["ibanEur", "IBAN (EUR)", ""],
+    ["swift", "SWIFT", ""],
+    ["nextInvoiceNo", "Próximo invoice nº", "1"]
+  ];
+
+  function buildMeForm() {
+    $("meFields").innerHTML = ME_DEF.map(function (f) {
+      return '<label class="field"><span class="lbl">' + esc(f[1]) + "</span>" +
+        '<input type="text" data-me="' + f[0] + '" autocomplete="off"' +
+        (f[0] === "nextInvoiceNo" ? ' inputmode="numeric"' : "") +
+        ' placeholder="' + esc(f[2]) + '"></label>';
+    }).join("");
+    syncMeForm();
+  }
+  function syncMeForm() {
+    Array.prototype.forEach.call($("meFields").querySelectorAll("input[data-me]"), function (inp) {
+      var v = me[inp.dataset.me];
+      inp.value = v != null ? v : "";
+    });
+    setPreview("sig", me.signature);
+  }
+  $("meFields").addEventListener("input", function (e) {
+    var k = e.target.dataset && e.target.dataset.me;
+    if (!k) return;
+    me[k] = e.target.value;
+    saveMe();
+  });
+
+  function setPreview(which, data) {
+    var img = $(which + "Preview"), clr = $(which + "Clear");
+    if (data) { img.src = data; img.hidden = false; clr.hidden = false; }
+    else { img.removeAttribute("src"); img.hidden = true; clr.hidden = true; }
+  }
+
+  // downscale before storing so localStorage doesn't fill up
+  function readImage(file, maxW, cb) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxW / img.width);
+        var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        var ctx = c.getContext("2d");
+        var alpha = /png|gif|webp|svg/.test(file.type);
+        if (!alpha) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(alpha ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.88));
+      };
+      img.onerror = function () { cb(null); };
+      img.src = fr.result;
+    };
+    fr.onerror = function () { cb(null); };
+    fr.readAsDataURL(file);
+  }
+
+  $("sigFile").addEventListener("change", function () {
+    var f = this.files && this.files[0]; this.value = "";
+    if (!f) return;
+    readImage(f, 600, function (data) {
+      if (!data) { backupMsg("Não consegui ler essa imagem.", true); return; }
+      me.signature = data; saveMe(); setPreview("sig", data);
+    });
+  });
+  $("sigClear").addEventListener("click", function () { delete me.signature; saveMe(); setPreview("sig", null); });
+
+  $("logoFile").addEventListener("change", function () {
+    var f = this.files && this.files[0]; this.value = "";
+    if (!f) return;
+    readImage(f, 600, function (data) {
+      if (!data) { backupMsg("Não consegui ler essa imagem.", true); return; }
+      clientLogo = data; setPreview("logo", data); markProfileDirty(); saveJob();
+    });
+  });
+  $("logoClear").addEventListener("click", function () { clientLogo = null; setPreview("logo", null); markProfileDirty(); saveJob(); });
+  $("clientTo").addEventListener("input", function () { markProfileDirty(); saveJob(); });
+
+  // =================================================================
+  // backup export / import
+  // =================================================================
+  function backupMsg(t, err) {
+    var el = $("backupMsg");
+    el.textContent = t;
+    el.className = "msg" + (err ? " err" : "");
+  }
+
+  function downloadBlob(blob, name) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+
+  $("backupExport").addEventListener("click", function () {
+    saveJob();
+    var data = {
+      app: "payment-calculator", version: 1, exportedAt: new Date().toISOString(),
+      me: me, profiles: store.profiles, activeId: store.activeId, job: job
+    };
+    downloadBlob(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }),
+      "pagamento-backup-" + iso(new Date()) + ".json");
+    backupMsg("Backup exportado. Guarde fora do celular (e-mail, Drive).");
+  });
+
+  var PROFILE_KEYS = ["rate", "currency", "hasTravel", "pct", "payDelay", "fxRate", "clientTo", "logo"];
+
+  function importData(data) {
+    if (!data || typeof data !== "object") throw new Error("formato");
+    var done = [];
+    if (data.me && typeof data.me === "object") {
+      ME_DEF.forEach(function (f) {
+        var v = data.me[f[0]];
+        if (typeof v === "string" || typeof v === "number") me[f[0]] = String(v);
+      });
+      if (typeof data.me.signature === "string" && /^data:image\//.test(data.me.signature)) me.signature = data.me.signature;
+      saveMe(); syncMeForm();
+      done.push("meus dados");
+    }
+    var idMap = {}, activeSet = false;
+    if (Array.isArray(data.profiles)) {
+      var n = 0;
+      data.profiles.forEach(function (p) {
+        if (!p || typeof p.name !== "string" || !p.name.trim()) return;
+        var target = null;
+        store.profiles.forEach(function (x) { if (x.name === p.name) target = x; });
+        if (!target) {
+          target = { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: p.name };
+          store.profiles.push(target);
+        }
+        PROFILE_KEYS.forEach(function (k) { if (p[k] !== undefined) target[k] = p[k]; });
+        if (typeof p.id === "string") idMap[p.id] = target.id;
+        if (p.name === data.activeProfileName) { store.activeId = target.id; activeSet = true; }
+        n++;
+      });
+      if (!activeSet && typeof data.activeId === "string" && idMap[data.activeId]) {
+        store.activeId = idMap[data.activeId]; activeSet = true;
+      }
+      saveStore();
+      if (n) done.push(n === 1 ? "1 perfil" : n + " perfis");
+    }
+    var jobApplied = false;
+    var jb = data.job;
+    if (jb && typeof jb === "object") {
+      if (jb.start && jb.end) {
+        if (window.confirm("Substituir o trabalho atual (datas, dias, despesas) pelo do arquivo?")) {
+          restoreJob(jb); jobApplied = true; done.push("trabalho");
+        }
+      } else {
+        if (typeof jb.project === "string") $("jobProject").value = jb.project;
+        if (typeof jb.vessel === "string") $("jobVessel").value = jb.vessel;
+        if (typeof jb.location === "string") $("jobLocation").value = jb.location;
+        if (typeof jb.projectLine === "string") $("jobLine").value = jb.projectLine;
+        updateLinePlaceholder();
+        done.push("dados do trabalho");
+      }
+    }
+    if (!jobApplied) {
+      var p = activeProfile();
+      if (activeSet && p) applyProfile(p); else updateProfileUI();
+      calc();
+    }
+    return done;
+  }
+
+  $("backupImport").addEventListener("change", function () {
+    var f = this.files && this.files[0]; this.value = "";
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var done = importData(JSON.parse(fr.result));
+        backupMsg(done.length ? "Importado: " + done.join(", ") + "." : "Nada para importar nesse arquivo.", !done.length);
+      } catch (e) {
+        backupMsg("Arquivo inválido.", true);
+      }
+    };
+    fr.readAsText(f);
+  });
+
+  // =================================================================
+  // PDF documents per payment month
+  // =================================================================
+  function docsLib() { return window.PaymentDocs; }
+  function nextInvoiceNo() {
+    var n = parseInt(me.nextInvoiceNo, 10);
+    return pad2(isNaN(n) || n < 1 ? 1 : n);
+  }
+  function dmy(isoStr) {
+    if (!isoStr) return "";
+    var p = isoStr.split("-");
+    return p[2] + "/" + p[1] + "/" + p[0];
+  }
+  function dayNums(g) {
+    return g.days.length ? g.days.map(function (d) { return d.date.getDate(); })
+      : g.exps.map(function (x) { return parseISO(x.date).getDate(); });
+  }
+  function defaultRefundPeriod(g) {
+    var tr = g.days.filter(function (d) { return d.type === "travel"; });
+    var nums = (tr.length ? tr.map(function (d) { return d.date.getDate(); }) : dayNums(g));
+    var D = docsLib();
+    if (!D || !nums.length) return "";
+    return D.refundPeriod(g.m, Math.min.apply(null, nums), Math.max.apply(null, nums));
+  }
+  function docOpts(g) {
+    var o = state.docOpts[g.key] || {};
+    var last = g.days.length ? g.days[g.days.length - 1].date : new Date(g.y, g.m + 1, 0);
+    return {
+      no: o.no != null ? o.no : (state.invoiceNos[g.key] || nextInvoiceNo()),
+      invDate: o.invDate || iso(new Date()),
+      tsDate: o.tsDate || iso(last),
+      refPeriod: o.refPeriod != null ? o.refPeriod : defaultRefundPeriod(g)
+    };
+  }
+  function canShareFiles() {
+    try {
+      return !!(navigator.canShare && navigator.share &&
+        navigator.canShare({ files: [new File(["x"], "t.pdf", { type: "application/pdf" })] }));
+    } catch (e) { return false; }
+  }
+
+  function docPanelHTML(g) {
+    var o = docOpts(g), hasExp = g.exps.length > 0;
+    return '<div class="docpanel" data-k="' + g.key + '">' +
+      '<div class="dgrid">' +
+        '<label>Invoice nº<input type="text" inputmode="numeric" data-o="no" value="' + esc(o.no) + '"></label>' +
+        '<label>Data do invoice<input type="date" data-o="invDate" value="' + esc(o.invDate) + '"></label>' +
+        '<label>Data do timesheet<input type="date" data-o="tsDate" value="' + esc(o.tsDate) + '"></label>' +
+        (hasExp ? '<label class="full">Período no refund<input type="text" data-o="refPeriod" value="' + esc(o.refPeriod) + '"></label>' : "") +
+      "</div>" +
+      '<div class="dbtns">' +
+        '<button type="button" data-doc="invoice">⬇ Invoice</button>' +
+        '<button type="button" data-doc="timesheet">⬇ Timesheet</button>' +
+        (hasExp ? '<button type="button" data-doc="refund">⬇ Refund</button>' : "") +
+        (canShareFiles() ? '<button type="button" class="sec" data-doc="share">Compartilhar todos</button>' : "") +
+      "</div>" +
+      '<div class="dmsg" hidden></div>' +
+    "</div>";
+  }
+
+  function missingFor(type) {
+    var miss = [];
+    if (type === "invoice") {
+      if (!me.invoiceName) miss.push("Nome no invoice");
+      if (!$("clientTo").value.trim()) miss.push('Bloco "To:" do cliente');
+      if (!projectLine()) miss.push("Project / vessel / location");
+    } else {
+      if (!me.fullName) miss.push("Nome completo");
+      if (!jobFields().vessel) miss.push("Vessel / place");
+    }
+    return miss;
+  }
+
+  function buildDoc(type, g, o) {
+    var D = docsLib(), code = curCode(), mon = D.MONTHS_SHORT[g.m];
+    var base = (me.fileName || me.fullName || "Documento").trim();
+    var f = jobFields();
+    if (type === "invoice") {
+      var rate = rateNum(), tRate = rate * state.pct / 100, items = [];
+      if (g.expVal > 0) items.push({ qty: 1, desc: "Expenses", unit: round2(g.expVal), total: round2(g.expVal) });
+      if (g.work) items.push({ qty: g.work, desc: "Daily rate", unit: rate, total: round2(g.work * rate) });
+      if (g.travel) items.push({ qty: g.travel, desc: "Travel rate", unit: tRate, total: round2(g.travel * tRate) });
+      var total = items.reduce(function (s, it) { return s + it.total; }, 0);
+      var nums = dayNums(g);
+      return {
+        name: base + " - Invoice " + code + " - " + mon + ".pdf",
+        doc: D.invoice({
+          me: me, clientTo: $("clientTo").value, invoiceNo: String(o.no).trim(), date: dmy(o.invDate),
+          period: D.invoicePeriod(g.y, g.m, Math.min.apply(null, nums), Math.max.apply(null, nums)),
+          currency: code, projectLine: projectLine(), items: items, total: round2(total)
+        })
+      };
+    }
+    if (type === "timesheet") {
+      var byDay = {};
+      g.days.forEach(function (d) { byDay[d.date.getDate()] = d.type; });
+      var nDays = new Date(g.y, g.m + 1, 0).getDate(), rows = [], tot = { travel: 0, work: 0, overtime: 0 };
+      for (var day = 1; day <= nDays; day++) {
+        var t = byDay[day];
+        if (!t) { rows.push({ day: day }); continue; }
+        if (t === "travel") tot.travel++; else tot.work++;
+        rows.push({
+          day: day, vessel: f.vessel, project: f.project,
+          travel: t === "travel" ? 1 : 0, work: t === "work" ? 1 : 0,
+          notes: t === "travel" ? "Travel day" : ""
+        });
+      }
+      return {
+        name: base + " - Timesheet - " + mon + ".pdf",
+        doc: D.timesheet({ me: me, logo: clientLogo, monthName: D.MONTHS_EN[g.m], rows: rows, totals: tot, date: dmy(o.tsDate) })
+      };
+    }
+    var rrows = g.exps.map(function (x) {
+      var p = x.date.split("-");
+      return { date: p[2] + "/" + p[1] + "/" + p[0].slice(2), desc: x.desc, project: f.vessel || f.project, currency: code, amount: x.value };
+    });
+    return {
+      name: base + " - Refund of Expenses - " + mon + ".pdf",
+      doc: D.refund({
+        me: me, logo: clientLogo, monthName: D.MONTHS_EN[g.m], period: o.refPeriod, vessel: f.vessel,
+        rows: rrows, total: round2(g.expVal)
+      })
+    };
+  }
+
+  function commitInvoiceNo(k, no) {
+    no = String(no).trim();
+    state.invoiceNos[k] = no;
+    if (state.docOpts[k]) delete state.docOpts[k].no;
+    var n = parseInt(no, 10), cur = parseInt(me.nextInvoiceNo, 10) || 1;
+    if (!isNaN(n) && n >= cur) { me.nextInvoiceNo = String(n + 1); saveMe(); syncMeForm(); }
+  }
+
+  function generateDocs(k, type, panel) {
+    var g = state.groups[k];
+    var msg = panel.querySelector(".dmsg");
+    function say(t) { msg.textContent = t || ""; msg.hidden = !t; }
+    if (!g) return;
+    if (!docsLib() || !window.jspdf) { say("O gerador de PDF não carregou. Recarregue a página com internet uma vez."); return; }
+    var o = docOpts(g);
+    var types = type === "share" ? ["invoice", "timesheet"].concat(g.exps.length ? ["refund"] : []) : [type];
+    var miss = [];
+    types.forEach(function (t) {
+      missingFor(t).forEach(function (m) { if (miss.indexOf(m) < 0) miss.push(m); });
+    });
+    if (types.indexOf("invoice") >= 0 && !String(o.no).trim()) miss.push("Invoice nº");
+    if (miss.length) {
+      say("Falta preencher: " + miss.join(", ") + ". Veja Trabalho e Dados dos documentos.");
+      $("docsPanel").open = true;
+      return;
+    }
+    var built;
+    try {
+      built = types.map(function (t) { return buildDoc(t, g, o); });
+    } catch (e) {
+      say("Erro ao gerar o PDF: " + (e && e.message ? e.message : e));
+      return;
+    }
+    if (type === "share") {
+      var files = built.map(function (b) { return new File([b.doc.output("blob")], b.name, { type: "application/pdf" }); });
+      navigator.share({ files: files }).catch(function () {});
+    } else {
+      downloadBlob(built[0].doc.output("blob"), built[0].name);
+    }
+    if (types.indexOf("invoice") >= 0) {
+      commitInvoiceNo(k, o.no);
+      saveJob();
+    }
+    say("");
+  }
+
+  $("payList").addEventListener("click", function (e) {
+    var tog = e.target.closest(".pdocs");
+    if (tog) {
+      var k = tog.dataset.k;
+      state.openDocs[k] = !state.openDocs[k];
+      calc();
+      return;
+    }
+    var b = e.target.closest("button[data-doc]");
+    if (b) {
+      var panel = b.closest(".docpanel");
+      generateDocs(panel.dataset.k, b.dataset.doc, panel);
+    }
+  });
+  $("payList").addEventListener("input", function (e) {
+    var inp = e.target;
+    if (!inp.dataset || !inp.dataset.o) return;
+    var k = inp.closest(".docpanel").dataset.k;
+    (state.docOpts[k] = state.docOpts[k] || {})[inp.dataset.o] = inp.value;
+  });
+
   // theme toggle
   $("themebtn").addEventListener("click", function () {
     var root = document.documentElement;
@@ -837,16 +1679,22 @@
     root.setAttribute("data-theme", next);
   });
 
-  // ---- seed with a realistic example so the page opens working ----
-  (function seed() {
-    startEl.value = "2026-08-24";
-    endEl.value = "2026-09-06";
-    rateEl.value = "650";
-    rebuildDays();
-    updateProfileUI();
-    var p = activeProfile();
-    if (p) applyProfile(p);
-  })();
+  // ---- boot: restore the saved job, or seed a realistic example ----
+  buildMeForm();
+  if (job && typeof job === "object" && (job.start || job.cfg)) {
+    restoreJob(job);
+  } else {
+    (function seed() {
+      startEl.value = "2026-08-24";
+      endEl.value = "2026-09-06";
+      rateEl.value = "650";
+      rebuildDays();
+      updateProfileUI();
+      var p = activeProfile();
+      if (p) applyProfile(p);
+      updateLinePlaceholder();
+    })();
+  }
 })();
 </script>
 <script>
